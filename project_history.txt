@@ -1,0 +1,64 @@
+===HISTORY===
+01  nmcli connection show
+02  nmcli device status
+03  ip route
+04  ss -tulpn | grep 8000
+05  sudo firewall-cmd --add-port=8000/tcp
+06  sudo nmcli connection modify "Wired connection 1" ipv4.addresses 192.168.1.100/24
+07  sudo nmcli connection modify "Wired connection 1" ipv4.gateway 192.168.1.1
+08  sudo nmcli connection modify "Wired connection 1" ipv4.dns 8.8.8.8
+09  sudo nmcli connection modify "Wired connection 1" ipv4.method manual
+10  sudo nmcli connection up "Wired connection 1"
+11  sudo hostnamectl set-hostname mephi-2026.domain.local
+12  ip route
+13  ip a show enp0s8
+14  hostnamectl
+15  ping -c 4 8.8.8.8
+16  ping -c 4 192.168.1.1
+17  python3 -m http.server 8000
+18  sudo dnf install nginx tcpdump libcap-ng-utils
+19  rpm -q nginx tcpdump libcap-ng-utils
+20  sudo dnf install dnf-plugins-core
+21  dnf download tcpdump
+22  sudo rpm -ivh --replacepkgs /tmp/tcpdump-*.rpm
+23  rpm -q tcpdump
+24  sudo rpm -Uvh /tmp/tcpdump-*.rpm
+25  sudo useradd -m mephi-admin
+26  sudo groupadd mephi-devs
+27  sudo usermod -aG mephi-devs mephi-admin
+28  sudo passwd mephi-admin
+29  sudo chown mephi-admin:mephi-devs /data/mephi-web
+30  sudo chmod 2775 /data/mephi-web
+31  id mephi-admin
+32  ls -ld /data/mephi-web
+33  getenforce
+34  rpm -q policycoreutils-python-utils
+35  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+36  sudo restorecon -Rv /data/mephi-web
+37  ls -Zd /data/mephi-web
+38  ls -l /usr/sbin/tcpdump
+39  sudo setcap cap_net_raw,cap_net_admin=+ep /usr/sbin/tcpdump
+40  getcap /usr/sbin/tcpdump
+41  sudo -u mephi-admin tcpdump --help
+42  echo root | sudo tee /etc/ssh/denied_users
+43  sudo chmod 600 /etc/ssh/denied_users
+44  sudo nano /etc/pam.d/login
+45  sudo nano /etc/pam.d/sshd
+46  su - mephi-admin
+47  sudo cat /etc/ssh/denied_users
+48  sudo grep -n -C 2 pam_listfile.so /etc/pam.d/login
+49  sudo grep -n -C 2 pam_listfile.so /etc/pam.d/sshd
+50  sudo systemctl status sshd
+51  sudo systemctl enable --now sshd
+52  sudo systemctl status sshd
+53  sudo ss -tlnp | grep :22
+54  ssh root@127.0.0.1
+55  ssh mephi-admin@127.0.0.1
+56  sudo grep -n "PermitRootLogin" /etc/ssh/sshd_config
+57  sudo nginx -T 2>&1 | grep -nE "server_name|listen|root|index"
+58  sudo grep -R -n "/usr/share/nginx/html" /etc/nginx 2>/dev/null
+59  sudo nano /etc/nginx/nginx.conf
+60  sudo nginx -t
+61  sudo systemctl reload nginx
+62  curl http://192.168.1.100
+63  wget -qO- http://192.168.1.100

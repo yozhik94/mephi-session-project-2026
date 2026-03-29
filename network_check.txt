@@ -1,0 +1,19 @@
+
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=255 time=33.3 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=255 time=34.3 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=255 time=35.2 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=255 time=31.6 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 31.595/33.578/35.200/1.333 ms
+PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=13.1 ms
+64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=4.18 ms
+64 bytes from 192.168.1.1: icmp_seq=3 ttl=64 time=12.3 ms
+64 bytes from 192.168.1.1: icmp_seq=4 ttl=64 time=15.3 ms
+
+--- 192.168.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 4.180/11.197/15.251/4.193 ms
